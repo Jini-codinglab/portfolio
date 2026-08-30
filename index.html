@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jinal Rana | Academic & Engineering Portfolio</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   THEME VARIABLES & RESET (CLEAN ACADEMIC LIGHT)
+===================================================== */
+:root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --accent: #059669;
+    --accent-light: #ecfdf5;
+    --accent-hover: #047857;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 20px -4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 16px 30px -8px rgba(0,0,0,0.08);
+    --max-width: 1180px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Edit Mode Overlay */
+.editable:focus {
+    outline: 2px dashed var(--accent) !important;
+    outline-offset: 3px;
+    background: rgba(5, 150, 105, 0.04);
+    border-radius: 4px;
+}
+
+.edit-mode-active .editable {
+    outline: 1px dashed rgba(5, 150, 105, 0.4);
+    outline-offset: 2px;
+    cursor: text;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: var(--max-width);
+    margin: auto;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.logo-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+}
+
+.edit-toggle-btn {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.edit-toggle-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* =====================================================
+   HERO SECTION (STUDENT ACADEMIC FOCUS)
+===================================================== */
+.hero {
+    min-height: 88vh;
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 105px 24px 50px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.academic-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.hero-eyebrow {
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 5.2vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 2.6vw, 26px);
+    color: var(--text);
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.typing-text {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--text-muted);
+    max-width: 540px;
+    font-size: 15px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+}
+
+.secondary-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.hero-quick-stats {
+    display: flex;
+    gap: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-item h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.stat-item p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Photo Card */
+.hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.avatar-wrapper {
+    width: 100%;
+    height: 460px;
+    background: var(--surface-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+}
+
+.avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.photo-badge {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.photo-badge span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.photo-badge small {
+    font-size: 10.5px;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* =====================================================
+   SECTIONS COMMON
+===================================================== */
+.section {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 70px 24px;
+}
+
+.section-label {
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin-bottom: 34px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 3.4vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.section-heading h2 span {
+    color: var(--text-muted);
+}
+
+/* =====================================================
+   BENTO GRID (ABOUT & ACADEMIC FOCUS)
+===================================================== */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.bento-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.bento-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.bento-col-2 {
+    grid-column: span 2;
+}
+
+.bento-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.bento-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.bento-card p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.bento-code {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    margin-top: 14px;
+}
+
+.bento-code .code-green { color: #34d399; }
+.bento-code .code-blue { color: #60a5fa; }
+
+.bento-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.bento-tags span {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+/* =====================================================
+   SKILLS & TOOLKIT
+===================================================== */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.skill-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: 0.2s ease;
+}
+
+.skill-box:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.skill-box-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.skill-box-header span {
+    font-size: 18px;
+}
+
+.skill-box-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15.5px;
+}
+
+.skill-pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.skill-pill {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+/* =====================================================
+   PROJECTS (2 DETAILED ACADEMIC PROJECTS)
+===================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.proj-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.project-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 16px;
+}
+
+.project-highlights {
+    list-style: none;
+    margin-bottom: 18px;
+}
+
+.project-highlights li {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.project-highlights li::before {
+    content: "▹";
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.project-tech span {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.project-links {
+    display: flex;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.project-links a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: 0.2s;
+}
+
+.project-links a:hover {
+    color: var(--accent);
+}
+
+/* =====================================================
+   EDUCATION SECTION
+===================================================== */
+.edu-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.edu-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: 0.2s ease;
+}
+
+.edu-item:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+}
+
+.edu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.edu-item-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17.5px;
+    margin-bottom: 2px;
+}
+
+.edu-item-header h4 {
+    font-size: 13.5px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.edu-date-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.edu-details p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.edu-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.edu-tags span {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: var(--text);
+}
+
+/* =====================================================
+   CONTACT & FOOTER
+===================================================== */
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-link-pill {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.contact-link-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+}
+
+footer {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.footer-inner {
+    max-width: var(--max-width);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 90px;
+    }
+    .bento-grid, .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .bento-col-2 {
+        grid-column: span 1;
+    }
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 18px;
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .menu-btn {
+        display: block;
+    }
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+    .footer-inner {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="nav-container">
+        <a href="#home" class="logo">
+            <span class="editable">Jinal Rana</span>
+            <span class="logo-badge editable">CSE • AI/ML</span>
+        </a>
+
+        <div class="nav-right">
+            <button class="edit-toggle-btn" id="editToggleBtn" onclick="toggleEditMode()">
+                ✏️ Edit Mode
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#about">Overview</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="academic-badge editable">
+                <span class="status-dot"></span>
+                Undergraduate Student • Lovely Professional University
+            </div>
+
+            <p class="hero-eyebrow editable">Computer Science & Engineering</p>
+            <h1 class="editable">Jinal <span>Rana.</span></h1>
+            <h2>B.Tech Student exploring <span class="typing-text"></span></h2>
+
+            <p class="hero-description editable">
+                Undergraduate student specializing in Artificial Intelligence & Machine Learning. Focused on strengthening core computer science fundamentals, building practical course projects, and exploring intelligent systems.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary-btn">View Academic Projects →</a>
+                <a href="#education" class="btn secondary-btn">Education & Coursework</a>
+            </div>
+
+            <div class="hero-quick-stats">
+                <div class="stat-item">
+                    <h4 class="editable">B.Tech</h4>
+                    <p class="editable">CSE (AI & ML)</p>
+                </div>
+                <div class="stat-item">
+                    <h4 class="editable">2</h4>
+                    <p class="editable">Completed Projects</p>
+                </div>
+                <div class="stat-item">
+                    <h4 class="editable">Core</h4>
+                    <p class="editable">C / C++ & DSA Focus</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHOTO CARD -->
+        <div class="hero-visual">
+            <div class="photo-card">
+                <div class="avatar-wrapper">
+                    <img src="WhatsApp Image 2026-08-30 at 4.42.02 PM.jpeg" alt="Jinal Rana">
+                </div>
+                <div class="photo-badge">
+                    <span class="editable">Jinal Rana • Undergraduate</span>
+                    <small class="editable">B.Tech CSE</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMIC OVERVIEW (BENTO GRID) -->
+    <section class="section about" id="about">
+        <div class="section-label editable">01 / OVERVIEW</div>
+        <div class="section-heading">
+            <h2>Academic focus & <span>learning roadmap.</span></h2>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Card 1: Core Foundation -->
+            <div class="bento-card bento-col-2">
+                <div class="bento-icon">📚</div>
+                <h3 class="editable">Academic Journey & Objectives</h3>
+                <p class="editable">
+                    Currently in my undergraduate studies, building a grounded technical foundation in algorithms, system programming, and AI/ML concepts. I focus on translating textbook principles into functional code through hands-on lab assignments and mini-projects.
+                </p>
+                <div class="bento-code">
+                    <span class="code-blue">student</span> = {<br>
+                    &nbsp;&nbsp;major: <span class="code-green">'CSE (AI & ML)'</span>,<br>
+                    &nbsp;&nbsp;currentFocus: [<span class="code-green">'Data Structures'</span>, <span class="code-green">'OOP in C++'</span>],<br>
+                    &nbsp;&nbsp;mindset: <span class="code-green">'Learn fundamentals thoroughly'</span><br>
+                    };
+                </div>
+            </div>
+
+            <!-- Card 2: Current Focus -->
+            <div class="bento-card">
+                <div class="bento-icon">🎯</div>
+                <h3 class="editable">Current Studies</h3>
+                <p class="editable">
+                    Actively mastering Data Structures & Algorithms, exploring DBMS concepts, and practicing procedural and object-oriented paradigms.
+                </p>
+                <div class="bento-tags editable">
+                    <span>DSA Practice</span>
+                    <span>C++ OOP</span>
+                    <span>DBMS</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Lab & Coursework -->
+            <div class="bento-card">
+                <div class="bento-icon">🔬</div>
+                <h3 class="editable">Hands-On Labs</h3>
+                <p class="editable">
+                    Regularly implementing lab tasks, hardware interfacing experiments, and algorithmic problem sheets.
+                </p>
+            </div>
+
+            <!-- Card 4: Collaborative Learning -->
+            <div class="bento-card bento-col-2">
+                <div class="bento-icon">🤝</div>
+                <h3 class="editable">Collaborative Coursework</h3>
+                <p class="editable">
+                    Experienced in working within student project teams, preparing technical lab reports, and maintaining organized Git repositories for coursework.
+                </p>
+                <div class="bento-tags editable">
+                    <span>Group Projects</span>
+                    <span>Technical Reports</span>
+                    <span>Git Basics</span>
+                    <span>Lab Experiments</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="section education" id="education">
+        <div class="section-label editable">02 / EDUCATION</div>
+        <div class="section-heading">
+            <h2>Academic <span>qualifications.</span></h2>
+        </div>
+
+        <div class="edu-timeline">
+            <!-- College -->
+            <div class="edu-item">
+                <div class="edu-item-header">
+                    <div>
+                        <h3 class="editable">B.Tech in Computer Science & Engineering</h3>
+                        <h4 class="editable">Specialization: Artificial Intelligence & Machine Learning</h4>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 3px;" class="editable">Lovely Professional University, Punjab</p>
+                    </div>
+                    <span class="edu-date-badge editable">2023 – Present</span>
+                </div>
+                <div class="edu-details">
+                    <p class="editable">Undergraduate engineering curriculum emphasizing core computing, mathematics, and foundational AI principles.</p>
+                    <div class="edu-tags editable">
+                        <span>Data Structures & Algorithms</span>
+                        <span>Object-Oriented Programming</span>
+                        <span>DBMS</span>
+                        <span>Discrete Mathematics</span>
+                        <span>Python & C++</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High School -->
+            <div class="edu-item">
+                <div class="edu-item-header">
+                    <div>
+                        <h3 class="editable">Senior Secondary Education (Class XII)</h3>
+                        <h4 class="editable">Science Stream (Non-Medical)</h4>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 3px;" class="editable">CBSE Board</p>
+                    </div>
+                    <span class="edu-date-badge editable">Completed</span>
+                </div>
+                <div class="edu-details">
+                    <p class="editable">Core subjects: Physics, Chemistry, Mathematics, and Computer Science fundamentals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section skills" id="skills">
+        <div class="section-label editable">03 / TECHNICAL TOOLKIT</div>
+        <div class="section-heading">
+            <h2>Technologies & <span>academic tools.</span></h2>
+        </div>
+
+        <div class="skills-container">
+            <!-- Languages -->
+            <div class="skill-box">
+                <div class="skill-box-header">
+                    <span>💻</span>
+                    <h3 class="editable">Languages</h3>
+                </div>
+                <div class="skill-pill-list editable">
+                    <span class="skill-pill">C</span>
+                    <span class="skill-pill">C++</span>
+                    <span class="skill-pill">Python</span>
+                </div>
+            </div>
+
+            <!-- Core CS -->
+            <div class="skill-box">
+                <div class="skill-box-header">
+                    <span>⚙️</span>
+                    <h3 class="editable">Core Concepts</h3>
+                </div>
+                <div class="skill-pill-list editable">
+                    <span class="skill-pill">Data Structures</span>
+                    <span class="skill-pill">OOP</span>
+                    <span class="skill-pill">Basic DBMS</span>
+                </div>
+            </div>
+
+            <!-- Web & Hardware -->
+            <div class="skill-box">
+                <div class="skill-box-header">
+                    <span>🌐</span>
+                    <h3 class="editable">Web & Hardware</h3>
+                </div>
+                <div class="skill-pill-list editable">
+                    <span class="skill-pill">HTML5</span>
+                    <span class="skill-pill">CSS3</span>
+                    <span class="skill-pill">Arduino IDE</span>
+                </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="skill-box">
+                <div class="skill-box-header">
+                    <span>🛠️</span>
+                    <h3 class="editable">Developer Tools</h3>
+                </div>
+                <div class="skill-pill-list editable">
+                    <span class="skill-pill">Git</span>
+                    <span class="skill-pill">GitHub</span>
+                    <span class="skill-pill">VS Code</span>
+                    <span class="skill-pill">Proteus</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION (ONLY 2 AUTHENTIC PROJECTS) -->
+    <section class="section projects" id="projects">
+        <div class="section-label editable">04 / PROJECTS</div>
+        <div class="section-heading">
+            <h2>Coursework & <span>lab projects.</span></h2>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+                <div class="project-meta">
+                    <span class="proj-badge editable">HARDWARE + SOFTWARE</span>
+                    <span style="font-size: 18px;">🌱</span>
+                </div>
+                <h3 class="editable">Automatic Plant Watering System</h3>
+                <p class="editable">
+                    An automated embedded systems project designed to monitor soil moisture in real-time and trigger water pumping mechanisms when soil dryness exceeds predefined thresholds.
+                </p>
+                <ul class="project-highlights editable">
+                    <li>Interfaced soil moisture sensors with Arduino</li>
+                    <li>Designed logic control for automated water relay</li>
+                    <li>Simulated circuit schematics using Proteus design suite</li>
+                </ul>
+                <div class="project-tech editable">
+                    <span>Arduino</span>
+                    <span>C/C++</span>
+                    <span>Soil Sensors</span>
+                    <span>Proteus</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Jini-codinglab" target="_blank" class="editable">View Repository ↗</a>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+                <div class="project-meta">
+                    <span class="proj-badge editable">PROGRAMMING / CLI</span>
+                    <span style="font-size: 18px;">🧮</span>
+                </div>
+                <h3 class="editable">CLI Calculator in C</h3>
+                <p class="editable">
+                    A modular command-line calculator utility written in C to perform standard and multi-step arithmetic operations with structured input handling and modular functions.
+                </p>
+                <ul class="project-highlights editable">
+                    <li>Implemented modular arithmetic functional pipelines</li>
+                    <li>Handled operator parsing and error prevention logic</li>
+                    <li>Structured procedural flow with switch-case execution</li>
+                </ul>
+                <div class="project-tech editable">
+                    <span>C</span>
+                    <span>Procedural Logic</span>
+                    <span>Functions</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Jini-codinglab" target="_blank" class="editable">View Repository ↗</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact" id="contact">
+        <div class="contact-card">
+            <div class="section-label editable">05 / GET IN TOUCH</div>
+            <h2 class="editable">Connect with me.</h2>
+            <p class="editable">
+                Feel free to connect regarding academic discussions, student projects, or learning opportunities.
+            </p>
+
+            <div class="contact-links">
+                <a href="mailto:jinal07rana@example.com" class="contact-link-pill editable">
+                    ✉️ jinal07rana@example.com
+                </a>
+                <a href="https://www.linkedin.com/in/jinal-rana-09b2a9250/" target="_blank" class="contact-link-pill editable">
+                    💼 LinkedIn Profile
+                </a>
+                <a href="https://github.com/Jini-codinglab" target="_blank" class="contact-link-pill editable">
+                    🐙 GitHub Repositories
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <span class="editable">© 2026 Jinal Rana • B.Tech CSE (AI & ML)</span>
+        <span>Academic Portfolio</span>
+        <a href="#home" style="color: var(--accent); font-weight: 600;">Back to top ↑</a>
+    </div>
+</footer>
+
+<script>
+/* =====================================================
+   LIVE EDIT TOGGLE
+===================================================== */
+let isEditMode = false;
+
+function toggleEditMode() {
+    isEditMode = !isEditMode;
+    const btn = document.getElementById('editToggleBtn');
+    document.body.classList.toggle('edit-mode-active', isEditMode);
+    
+    document.querySelectorAll('.editable').forEach(el => {
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+    });
+
+    if (isEditMode) {
+        btn.classList.add('active');
+        btn.textContent = '💾 Editing Active (Click to finish)';
+    } else {
+        btn.classList.remove('active');
+        btn.textContent = '✏️ Edit Mode';
+    }
+}
+
+/* =====================================================
+   TYPING EFFECT (STUDENT FOCUS)
+===================================================== */
+const typingText = document.querySelector(".typing-text");
+const phrases = [
+    "AI & Machine Learning",
+    "Data Structures & Algorithms",
+    "Problem Solving in C++",
+    "Computer Science Fundamentals"
+];
+
+let phraseIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const currentPhrase = phrases[phraseIndex];
+    if (!deleting) {
+        typingText.textContent = currentPhrase.substring(0, characterIndex + 1);
+        characterIndex++;
+        if (characterIndex === currentPhrase.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1500);
+            return;
+        }
+    } else {
+        typingText.textContent = currentPhrase.substring(0, characterIndex - 1);
+        characterIndex--;
+        if (characterIndex === 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+    }
+    setTimeout(typeEffect, deleting ? 45 : 80);
+}
+typeEffect();
+
+/* Mobile Navbar Toggle */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+</script>
+</body>
+</html>
